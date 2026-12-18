@@ -1,0 +1,21 @@
+version: 1  # Optional, defaults to 1
+
+sequences:
+  - protein:
+      id: A
+      sequence: GHNQVIHQYFDEKNTSGVLVIQTDKKINLYGNALSRANTEYVPASTFKMLNALIGLENQKTDINEIFKWKGEKRSFTAWEKDMTLGEAMKLSAVPVYQELARRIGLDLMQKEVKRIGFGNAEIGQQVDNFWLVGPLKVTPIQEVEFVSQLAHTQLPFSEKVQANVKNMLLLEESNGYKIFGKTGWAMDIKPQVGWLTGWVEQPDGKIVAFALNMEMRSEMPASIRNELLMKSLKQLNII
+      msa: oxa23.a3m
+  - ligand:
+      id: B
+      smiles: "C(=O)=O"
+
+constraints:
+  - pocket:
+      binder: B
+      contacts: [[A, 131]]
+      max_distance: 4
+      force: true
+
+properties:
+  - affinity:
+      binder: B
